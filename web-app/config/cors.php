@@ -1,0 +1,20 @@
+<?php
+// config/cors.php
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Headers: Content-Type");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+
+// Permitir origen específico (tu frontend en desarrollo)
+header("Access-Control-Allow-Origin: http://localhost:5173");
+
+// Métodos permitidos
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+
+// Headers permitidos
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Si la petición es OPTIONS (preflight), responder vacío
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit();
+}

@@ -1,0 +1,60 @@
+<?php
+require_once('../models/userModel.php');
+class userController {
+    
+    public function createUser(){
+        $input=file_get_contents('php://input');
+        $data=json_decode($input, true);
+        $model= new userModel;
+        $create=$model->createUser($data);
+        if($create){
+            echo json_encode(["status" => true, "message" => "Usuario creado con exito", "data" => $create]);
+        }else{
+            echo json_encode(["status" => false, "message" => "Error al crear usuario", "data" => false]);
+        }
+    }
+    public function verify(){
+        $input=file_get_contents('php://input');
+        $data=json_decode($input, true);
+        $model= new userModel;
+        $verify=$model->verify($data);
+        if($verify){
+            echo json_encode(["status" => true, "message" => "login exitoso", "data" => $verify]);
+        }else{
+            echo json_encode(["status" => false, "message" => "Error al logear", "data" => false]);
+        }
+    }
+    public function editUser(){
+        $input=file_get_contents('php://input');
+        $data=json_decode($input, true);
+        $model= new userModel;
+        $edit=$model->editUser($data);
+        if($edit){
+            echo json_encode(["status" => true, "message" => "Usuario editado con exito", "data" => $edit]);
+        }else{
+            echo json_encode(["status" => false, "message" => "Error al editar", "data" => false]);
+        }
+    }
+    public function banUser(){
+        $id=$_GET['id'];
+        $model= new userModel;
+        $ban=$model->banUser($id);
+        if($ban){
+            echo json_encode(["status" => true, "message" => "Usuario baneado con exito", "data" => $ban]);
+        }else{
+            echo json_encode(["status" => false, "message" => "Error al banear", "data" => false]);
+        }
+    }
+    public function deleteUser(){
+        $id=$_GET['id'];
+        $model= new userModel;
+        $delete= $model->deleteUser($id);
+        if($delete){
+            echo json_encode(["status" => true, "message" => "Usuario borrado con exito", "data" => $delete]);
+        }else{
+            echo json_encode(["status" => false, "message" => "Error al borrar", "data" => false]);
+        }
+    }
+}
+
+?>
