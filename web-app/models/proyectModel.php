@@ -38,8 +38,8 @@ class proyectModel{
             return false;
         }
     }
-    public function getProyectById($id){
-        $sql="CALL obtenerProyectos(".$id.", '');";
+    public function getById($id){
+        $sql="CALL obtenerProyectos(".$id.",'',0);";
         $query=$this->db->runQuery($sql);
         if($query){
             return $query;
@@ -47,8 +47,8 @@ class proyectModel{
             return false;
         }
     }
-    public function GetProyectByName($name){
-        $sql='CALL obtenerProyectos(0,"'.$name.'");';
+    public function getByName($name){
+        $sql='CALL obtenerProyectos(0,"'.$name.',0");';
         $query=$this->db->runQuery($sql);
         if($query){
             return $query;
@@ -56,8 +56,17 @@ class proyectModel{
             return false;
         }
     }
-    public function GetAllProyects(){
-        $sql='CALL obtenerProyectos(0,"");';
+    public function getAll(){
+        $sql='CALL obtenerProyectos(0,"",0);';
+        $query=$this->db->runQuery($sql);
+        if($query){
+            return $query;
+        }else{
+            return false;
+        }
+    }
+    public function getProyectByUser($user){
+        $sql='CALL obtenerProyectos(0,"",'. $user .');';
         $query=$this->db->runQuery($sql);
         if($query){
             return $query;

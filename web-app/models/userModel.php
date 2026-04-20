@@ -1,5 +1,5 @@
 <?php 
-require_once('../database/database.php');
+require_once('./database/database.php');
 class userModel {
     private $db;
     public function __construct() {
@@ -24,7 +24,12 @@ class userModel {
         $sql="CALL verificacion('".$name."','".$pw."');";
         $query=$this->db->runQuery($sql);
         if($query){
-            return $query;
+            $row=mysqli_fetch_assoc($query);
+            if($row){
+                return $row;
+            }else{
+                return false;
+            }
         }else{
             return false;
         }

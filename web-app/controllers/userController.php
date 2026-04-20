@@ -1,5 +1,5 @@
 <?php
-require_once('../models/userModel.php');
+require_once('./models/userModel.php');
 class userController {
     
     public function createUser(){
@@ -8,20 +8,25 @@ class userController {
         $model= new userModel;
         $create=$model->createUser($data);
         if($create){
-            echo json_encode(["status" => true, "message" => "Usuario creado con exito", "data" => $create]);
+            return ["status" => true, "message" => "Usuario creado con exito", "data" => $create];
         }else{
-            echo json_encode(["status" => false, "message" => "Error al crear usuario", "data" => false]);
+            return ["status" => false, "message" => "Error al crear usuario", "data" => false];
         }
     }
-    public function verify(){
-        $input=file_get_contents('php://input');
-        $data=json_decode($input, true);
-        $model= new userModel;
-        $verify=$model->verify($data);
-        if($verify){
-            echo json_encode(["status" => true, "message" => "login exitoso", "data" => $verify]);
-        }else{
-            echo json_encode(["status" => false, "message" => "Error al logear", "data" => false]);
+    public function verify($data){
+        try{
+            if (!isset($data['name']) || !isset($data['password'])) {
+            return false; 
+        }
+            $model= new userModel;
+            $verify=$model->verify($data);
+            if($verify){
+                return ["status" => true, "message" => "login exitoso", "data" => $verify];
+            }else{
+                return ["status" => false, "message" => "Login incorrecto", "data" => false];
+                }
+        } catch(Exception $e){
+            return ["success"=> false, "message"=>"error al validar usuario", "data" =>"error"];
         }
     }
     public function editUser(){
@@ -30,9 +35,9 @@ class userController {
         $model= new userModel;
         $edit=$model->editUser($data);
         if($edit){
-            echo json_encode(["status" => true, "message" => "Usuario editado con exito", "data" => $edit]);
+            return ["status" => true, "message" => "Usuario editado con exito", "data" => $edit];
         }else{
-            echo json_encode(["status" => false, "message" => "Error al editar", "data" => false]);
+            return ["status" => false, "message" => "Error al editar", "data" => false];
         }
     }
     public function banUser(){

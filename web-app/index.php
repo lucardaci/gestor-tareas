@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../config/cors.php';
+require_once __DIR__ . '/config/cors.php';
 header('Content-Type: application/json');
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -15,7 +15,7 @@ if ($indexPos !== false) {
     $controllerName = ucfirst($uri[0] ?? '');
     $action = $uri[1] ?? '';
 }
-$controllerFile = __DIR__ . "/src/controllers/{$controllerName}Controller.php";
+$controllerFile = __DIR__ . "/controllers/{$controllerName}Controller.php";
 
 if (file_exists($controllerFile)) {
     require_once $controllerFile;
