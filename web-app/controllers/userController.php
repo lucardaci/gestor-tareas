@@ -26,7 +26,7 @@ class userController {
                 return ["status" => false, "message" => "Login incorrecto", "data" => false];
                 }
         } catch(Exception $e){
-            return ["success"=> false, "message"=>"error al validar usuario", "data" =>"error"];
+            return ["status"=> false, "message"=>"error al validar usuario", "data" =>"error"];
         }
     }
     public function editUser(){

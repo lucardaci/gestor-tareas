@@ -10,16 +10,22 @@
      const data = await respuesta.json();
      console.log(data); 
 
-     if (data.success==true) {
+     if (data.status==true) {
        const usuario= data.id;
        localStorage.setItem('usuario',usuario);
        window.location.href = '/main';
-     } else {
+     } else if(data.status==false){
        const errorDiv = document.querySelector('.error');
        if (errorDiv) {
          errorDiv.textContent = 'Clave o usuario incorrecto';
          errorDiv.style.display = 'block';
        }
+    } else {
+      const errorDiv = document.querySelector('.error');
+       if (errorDiv) {
+         errorDiv.textContent = 'Datos faltantes';
+         errorDiv.style.display = 'block';
+    }
     }}
 </script>
 <div class="login-container">
