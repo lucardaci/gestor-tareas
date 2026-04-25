@@ -13,8 +13,13 @@ class userModel {
         $sql="CALL persistir_usuario(0,'".$name."','".$pw."',".$role.");";
         $query=$this->db->runQuery($sql);
         if($query){
-            return $query;
-        }else{
+            $row=mysqli_fetch_assoc($query);
+            if($row){
+                return $row;
+            }else{
+                return false;
+                }
+            }else{
             return false;
         }
     }
@@ -38,7 +43,8 @@ class userModel {
         $sql="CALL banear_usuarios(".$id.")";
         $query=$this->db->runQuery($sql);
         if($query){
-            return $query;
+            $row=mysqli_fetch_assoc($query);
+            return $row;
         }else{
             return false;
         }
@@ -60,7 +66,12 @@ class userModel {
         $sql="CALL persistir_usuario(".$id.",'".$name."','".$pw."',".$role.");";
         $query=$this->db->runQuery($sql);
         if($query){
-            return $query;
+            $row=mysqli_fetch_assoc($query);
+            if($row){
+                return $row;
+            }else{
+                return false;
+            }
         }else{
             return false;
         }

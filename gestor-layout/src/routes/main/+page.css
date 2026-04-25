@@ -1,0 +1,7 @@
+/* Si prefieres separar estilos, importa este archivo en +page.svelte */
+:root {
+  --bg: #0b1220;
+  --card-bg: rgba(255,255,255,0.02);
+  --accent: #2563eb;
+}
+body { background: var(--bg); color: #e6eef8; margin:0; }
