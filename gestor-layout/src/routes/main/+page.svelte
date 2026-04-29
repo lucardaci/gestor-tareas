@@ -1,21 +1,24 @@
 <script>
   import Toolbar from '$lib/ToolBar.svelte';
   import TaskModal from '$lib/TaskModal.svelte';
-
+  import Cards from '$lib/cards.svelte';
+  import { browser } from '$app/environment';
+  import { onMount } from 'svelte';
   let modalRef; 
-  let user=localStorage.getItem('usuario');
-  async function getMyProyects(){
+  let cardsRef;
+  let searchQuery;
+  let data = [];
+  
+  onMount(async()=>{
     const respuesta=await fetch('http://localhost/gestor%20tareas/web-app/index.php/proyect/getProyectByUser',{
       method: 'POST',
-      headers: { 'Content-Type' : 'application.json'},
-      body: JSON.stringify({user})
+      headers: { 'Content-Type' : 'application/json'},
+      credentials: 'include'
     });
-    const data= await respuesta.json();
-    if(data.status==true){
-      
-    }else{
-    }
-  }
+    data= await respuesta.json();
+    
+  });
+  
 
   function handleSearch(e) {
     searchQuery = e.detail.query;
@@ -50,3 +53,10 @@
     // fetch DELETE
   }
 </script>
+<section>
+  <h2>Mis proyectos</h2>
+  {#each data as p}
+    {cardsRef.addCard(p)}
+  {/each}
+
+</section>

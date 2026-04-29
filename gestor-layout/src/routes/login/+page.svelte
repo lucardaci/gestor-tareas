@@ -1,18 +1,20 @@
 <script>
-    let name='';
-    let password='';
+   import { browser } from '$app/environment';
+   import { onMount } from 'svelte';
+   
+   let name='';
+   let password='';
    async function login() {
      const respuesta = await fetch('http://localhost/gestor%20tareas/web-app/index.php/user/verify', {
        method: 'POST',
        headers: { 'Content-Type': 'application/json' }, 
        body: JSON.stringify({ name, password }) 
-     });
-     const data = await respuesta.json();
-     console.log(data); 
-
-     if (data.status==true) {
-       const usuario= data.id;
-       localStorage.setItem('usuario',usuario);
+      });
+      const data = await respuesta.json();
+      console.log(data); 
+      
+      if (data.status==true) {
+      
        window.location.href = '/main';
      } else if(data.status==false){
        const errorDiv = document.querySelector('.error');

@@ -49,8 +49,16 @@
   async function submitCreate() {
     submitting = true;
     const body = { title, description, assignee, dueDate };
-    // Emitir evento para que la página haga el POST
-    dispatch('create', { body });
+    const respuesta=await fetch('http://localhost/gestor%20tareas/web-app/index.php/proyect/createProyect',{
+     method: 'POST',
+     headers: { 'Content-Type' : 'application/json'},
+     body: JSON.stringify({body})
+    })
+    const data=await respuesta.json();
+    if(data.status==true){
+      const created = data.data;
+      dispatch('create', { created });
+    }
     submitting = false;
     close();
   }

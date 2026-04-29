@@ -8,7 +8,7 @@
 
   const dispatch = createEventDispatcher();
 
-  export let items = []; // [{ id, title, subtitle, href? }]
+   let { items = [] } = $props(); // [{ id, title, subtitle, href? }]
 
   // Método público para agregar una tarjeta desde el componente padre
   export function addCard(item) {
@@ -19,7 +19,7 @@
   // Navegar al hacer click. Usa goto si está disponible, sino window.location
   function navigateTo(item) {
     // Si el item trae href, lo usamos; si no, construimos una ruta por id
-    const href = item.href ?? `/tasks/${item.id}`;
+    const href = item.href ?? `/proyect/${item.id}`;
     // Si estás en SvelteKit y querés usar goto, descomenta:
     // goto(href);
     // Fallback:
@@ -44,6 +44,9 @@
 </script>
 
 <style>
+  .id{
+    display:none;
+  }
   .scroll-container {
     max-height: 68vh;
     overflow-y: auto;
@@ -97,7 +100,7 @@
       <div class="title">Crea y organiza tus proyectos</div>
       <div class="subtitle">Haz click aqui para comenzar a organizar tus proyectos</div>
     </div>
-{:else}
+  {:else}
   {#each items as item (item.id)}
     <div
       class="card"
@@ -107,6 +110,7 @@
       on:keydown={(e) => onKey(e, item)}
       aria-label={`Abrir ${item.title}`}
     >
+      <div class='id' id={item.id}></div>
       <div class="title">{item.title}</div>
       {#if item.subtitle}
         <div class="subtitle">{item.subtitle}</div>
@@ -116,4 +120,5 @@
       {/if}
     </div>
   {/each}
-</div>
+  {/if}
+</div>  

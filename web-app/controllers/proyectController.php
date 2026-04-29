@@ -97,11 +97,13 @@ class proyectController{
     }
     public function getProyectByUser(){
         try{
-            if(!isset($data['user'])){
+            if (isset($_COOKIE['session_user'])) {
+                $userId = $_COOKIE['session_user'];
+            }else{
                 return false;
             }
             $model= new proyectModel;
-            $getProy=$model->getProyectByUser($data);
+            $getProy=$model->getProyectByUser($userId);
             if($getProy){
                 return ["status"=>"true","message"=>"proyectos obtenidos","data"=>$delProy];
             }else{

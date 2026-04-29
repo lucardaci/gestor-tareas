@@ -18,6 +18,14 @@ class userController {
             return ["status"=> false, "message"=>"error al validar usuario", "data" =>"error"];
         }
     }
+    public function logout(){
+        try{
+            setcookie("session_user", $userId, time() - 3600, "/", "", false, true);
+            return["status" => true, "message" => "Sesion cerrada", "data" =>false];
+        }catch(Exception $e){
+            return ["status"=> false, "message"=>"error inesperado", "data" =>"error"];
+        }
+    }
     public function verify($data){
         try{
             if (!isset($data['name']) || !isset($data['password'])) {
@@ -26,6 +34,8 @@ class userController {
             $model= new userModel;
             $verify=$model->verify($data);
             if($verify){
+                $userId=$verify['id'];
+                setcookie("session_user", $userId, time() + 3600, "/", "", false, true);
                 return ["status" => true, "message" => "login exitoso", "data" => $verify];
             }else{
                 return ["status" => false, "message" => "Login incorrecto", "data" => false];

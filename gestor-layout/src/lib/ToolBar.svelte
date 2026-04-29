@@ -4,13 +4,13 @@
   
   const dispatch = createEventDispatcher();
   let modalRef;
-  const parameters= new URL URLSearchParams(window.location.search);
+  const parameters= new URLSearchParams(window.location.search);
   const proyect= parameters.get('id');
   // Emitir eventos para que la página principal los capture
   // ejemplo: abrir modal crear
   if(proyect){
     const div=document.getElementById('actions');
-    div.document.body.innerHTML +='<button class="btn primary"on:click={openCreate} aria-label="Crear tarea">Crear tarea</button>';
+    div.innerHTML +='<button class="btn primary"on:click={openCreate} aria-label="Crear tarea">Crear tarea</button>';
   }
   function openCreate() {
     modalRef.open('create');
@@ -24,9 +24,18 @@
   function returnHouse(e){
     window.location.href="/main";
   }
-  function closeSession(e){
-    localStorage.clear();
-    window.location.href= "/login";
+  async function closeSession(e){
+    const respuesta= await fetch('http://localhost/gestor%20tareas/web-app/index.php/user/logout', {
+      method: 'POST',
+      headers: { 'Content-Type' : 'application/json'},
+      credentials: 'include'
+    });
+    const data= await respuesta.json();
+    if(data.status==true){
+      window.location.href= "/login";
+    }else{
+      console.log('error');
+    }
   }
 </script>
 
