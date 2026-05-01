@@ -5,3 +5,4 @@
   --accent: #2563eb;
 }
 body { background: var(--bg); color: #e6eef8; margin:0; }
+h2 { color:darkgray; padding: 1%;}

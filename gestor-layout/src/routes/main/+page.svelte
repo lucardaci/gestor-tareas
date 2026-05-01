@@ -1,12 +1,13 @@
 <script>
   import Toolbar from '$lib/ToolBar.svelte';
+  let searchQuery;
   import TaskModal from '$lib/TaskModal.svelte';
+  let modalRef; 
   import Cards from '$lib/cards.svelte';
+  let cardsRef;
   import { browser } from '$app/environment';
   import { onMount } from 'svelte';
-  let modalRef; 
-  let cardsRef;
-  let searchQuery;
+  import './+page.css';
   let data = [];
   
   onMount(async()=>{
@@ -16,7 +17,10 @@
       credentials: 'include'
     });
     data= await respuesta.json();
-    
+    console.log(data);
+    if(cardsRef && data.data){
+      cardsRef.addCard(data.data);
+    }
   });
   
 
@@ -52,11 +56,14 @@
     console.log('Eliminar id', e.detail.id);
     // fetch DELETE
   }
+  function viewCards(data){
+    cardRef.addCard({
+      id:data['id'],
+      title:data['name'],
+      meta:data['desc']
+    });
+  }
 </script>
-<section>
-  <h2>Mis proyectos</h2>
-  {#each data as p}
-    {cardsRef.addCard(p)}
-  {/each}
 
-</section>
+<h2>Mis proyectos</h2>
+<Cards bind:this={cardsRef} /> 

@@ -19,7 +19,7 @@
   // Navegar al hacer click. Usa goto si está disponible, sino window.location
   function navigateTo(item) {
     // Si el item trae href, lo usamos; si no, construimos una ruta por id
-    const href = item.href ?? `/proyect/${item.id}`;
+    const href = item.href ?? `.} /proyect/${item.id}`;
     // Si estás en SvelteKit y querés usar goto, descomenta:
     // goto(href);
     // Fallback:
@@ -66,6 +66,7 @@
     background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
     border: 1px solid rgba(255,255,255,0.04);
     padding: 12px;
+    width: 25%;
     border-radius: 10px;
     cursor: pointer;
     display: flex;

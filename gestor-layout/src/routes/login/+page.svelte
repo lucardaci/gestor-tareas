@@ -14,7 +14,6 @@
       console.log(data); 
       
       if (data.status==true) {
-      
        window.location.href = '/main';
      } else if(data.status==false){
        const errorDiv = document.querySelector('.error');

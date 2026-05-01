@@ -1,4 +1,6 @@
 <?php
+
+
 require_once('./models/userModel.php');
 class userController {
     
