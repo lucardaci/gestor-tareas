@@ -22,8 +22,13 @@ class userController {
     }
     public function logout(){
         try{
-            setcookie("session_user", $userId, time() - 3600, "/", "", false, true);
-            return["status" => true, "message" => "Sesion cerrada", "data" =>false];
+            if(isset($_COOKIE["session_user"])){
+                $userId = $_COOKIE["session_user"];
+                setcookie("session_user", $userId, time() - 3600, "/", "", false, true);
+                return["status" => true, "message" => "Sesion cerrada", "data" =>false];
+            }else{
+                return["status" => false, "message" => "Sesion no cerrada", "data" =>false];
+            }
         }catch(Exception $e){
             return ["status"=> false, "message"=>"error inesperado", "data" =>"error"];
         }
@@ -37,7 +42,7 @@ class userController {
             $verify=$model->verify($data);
             if($verify){
                 $userId=$verify['id'];
-                setcookie("session_user", $userId, time() + 3600, "/", "", false, true);
+                setcookie("session_user", strval($userId), time() + 3600, "/", "", false, true);
                 return ["status" => true, "message" => "login exitoso", "data" => $verify];
             }else{
                 return ["status" => false, "message" => "Login incorrecto", "data" => false];

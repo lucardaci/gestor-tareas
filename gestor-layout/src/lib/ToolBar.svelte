@@ -40,7 +40,7 @@
     });
 
     const data = await respuesta.json();
-
+    console.log(data);
     if (data.status === true) {
       window.location.href = "/login";
     } else {

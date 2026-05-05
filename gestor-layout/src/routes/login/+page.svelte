@@ -8,7 +8,8 @@
      const respuesta = await fetch('http://localhost/gestor%20tareas/web-app/index.php/user/verify', {
        method: 'POST',
        headers: { 'Content-Type': 'application/json' }, 
-       body: JSON.stringify({ name, password }) 
+       body: JSON.stringify({ name, password }),
+       credentials: 'include'
       });
       const data = await respuesta.json();
       console.log(data); 

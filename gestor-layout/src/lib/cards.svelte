@@ -25,7 +25,7 @@
     // Fallback:
     onMount(async ()=>{
       window.location.href = href;
-    })
+    });
   }
   function openCreate() {
     modalRef.open('create');
