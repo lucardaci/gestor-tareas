@@ -5,7 +5,6 @@
   let modalRef; 
   import Cards from '$lib/cards.svelte';
   let cardsRef;
-  import { browser } from '$app/environment';
   import { onMount } from 'svelte';
   import './+page.css';
   let data = [];
@@ -64,6 +63,9 @@
     });
   }
 </script>
-
+<header>
+  <Toolbar bind:this={searchQuery} />
+</header>
 <h2>Mis proyectos</h2>
 <Cards bind:this={cardsRef} /> 
+<TaskModal bind:this={modalRef} />

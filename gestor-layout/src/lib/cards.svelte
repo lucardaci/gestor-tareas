@@ -1,6 +1,6 @@
 <!-- src/lib/Cards.svelte -->
 <script>
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount } from 'svelte';
   import TaskModal from '$lib/TaskModal.svelte';
   let modalRef;
   // Si usás SvelteKit, descomenta la siguiente línea para usar goto
@@ -23,7 +23,9 @@
     // Si estás en SvelteKit y querés usar goto, descomenta:
     // goto(href);
     // Fallback:
-    window.location.href = href;
+    onMount(async ()=>{
+      window.location.href = href;
+    })
   }
   function openCreate() {
     modalRef.open('create');

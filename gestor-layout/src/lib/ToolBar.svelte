@@ -1,16 +1,22 @@
 <script>
   import { createEventDispatcher } from 'svelte';
   import TaskModal from '$lib/TaskModal.svelte';
+  import { onMount } from 'svelte';
   
   const dispatch = createEventDispatcher();
   let modalRef;
-  const parameters= new URLSearchParams(window.location.search);
-  const proyect= parameters.get('id');
+  let proyect;
+  onMount(()=>{
+    const parameters= new URLSearchParams(window.location.search);
+     proyect= parameters.get('id');
+  });
   // Emitir eventos para que la página principal los capture
   // ejemplo: abrir modal crear
   if(proyect){
-    const div=document.getElementById('actions');
-    div.innerHTML +='<button class="btn primary"on:click={openCreate} aria-label="Crear tarea">Crear tarea</button>';
+    onMount(async()=>{
+      const div=document.getElementById('actions');
+      div.innerHTML +='<button class="btn primary"on:click={openCreate} aria-label="Crear tarea">Crear tarea</button>';
+    });
   }
   function openCreate() {
     modalRef.open('create');
@@ -22,18 +28,22 @@
     dispatch('search', { query: e.target.value });
   }
   function returnHouse(e){
-    window.location.href="/main";
+    onMount(() =>{
+      window.location.href="/main";
+    });
   }
-  async function closeSession(e){
-    const respuesta= await fetch('http://localhost/gestor%20tareas/web-app/index.php/user/logout', {
+   async function closeSession() {
+    const respuesta = await fetch('http://localhost/gestor tareas/web-app/index.php/user/logout', {
       method: 'POST',
-      headers: { 'Content-Type' : 'application/json'},
+      headers: { 'Content-Type': 'application/json' },
       credentials: 'include'
     });
-    const data= await respuesta.json();
-    if(data.status==true){
-      window.location.href= "/login";
-    }else{
+
+    const data = await respuesta.json();
+
+    if (data.status === true) {
+      window.location.href = "/login";
+    } else {
       console.log('error');
     }
   }

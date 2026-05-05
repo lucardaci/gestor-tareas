@@ -1,5 +1,5 @@
 <script>
-   import { browser } from '$app/environment';
+   import './+page.css';
    import { onMount } from 'svelte';
    
    let name='';
@@ -40,57 +40,3 @@
   <a href="/">¿No tienes cuenta? Regístrate aquí</a>/*poner ruta*/
 </div>
 
-<style>
-  .login-container {
-    background-color: #fff;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    width: 320px;
-    text-align: center;
-    margin: auto;
-    margin-top: 100px;
-    font-family: 'Georgia', serif;
-  }
-
-  h2 {
-    margin-bottom: 20px;
-    color: #5a2a2a;
-    font-size: 1.6em;
-  }
-
-  .error {
-    background-color: #ffe5e5;
-    color: #a00;
-    padding: 10px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-    font-size: 0.95em;
-  }
-
-  input {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-  }
-
-  button {
-    width: 100%;
-    padding: 10px;
-    background-color: #8B0000;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-  }
-
-  a {
-    display: block;
-    margin-top: 16px;
-    color: #5a2a2a;
-    text-decoration: none;
-    font-size: 0.9em;
-  }
-</style>
